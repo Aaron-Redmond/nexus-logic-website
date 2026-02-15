@@ -1,0 +1,15 @@
+---
+import { siteConfig } from '../config';
+import CTAButton from './CTAButton.astro';
+---
+<header class="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+    <a href="/" class="font-semibold tracking-tight">{siteConfig.businessName}</a>
+    <nav class="hidden gap-6 text-sm sm:flex">
+      <a href="/offer" class="hover:text-slate-700">Offer</a>
+      <a href="/results" class="hover:text-slate-700">Results</a>
+      <a href="/about" class="hover:text-slate-700">About</a>
+    </nav>
+    <CTAButton href="/book">Book a call</CTAButton>
+  </div>
+</header>

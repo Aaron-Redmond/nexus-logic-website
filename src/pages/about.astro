@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTAButton from '../components/CTAButton.astro';
+import { siteConfig } from '../config';
+---
+<BaseLayout title="About | Nexus Logic" description="About Aaron Redmond and Nexus Logic's pragmatic automation approach.">
+  <h1 class="text-4xl font-bold tracking-tight">About Nexus Logic</h1>
+  <div class="mt-6 max-w-3xl space-y-4 text-slate-700">
+    <p>I’m {siteConfig.founderName}, a Brisbane-based senior solution architect helping SMBs remove friction from admin-heavy workflows.</p>
+    <p>My approach is pragmatic: map the bottleneck, implement one high-leverage fix fast, and leave your team with a roadmap that compounds value.</p>
+    <p>Security is built in from day one: least-privilege access, scoped credentials, and practical operational controls.</p>
+  </div>
+  <div class="mt-8"><CTAButton href="/book">Book a call</CTAButton></div>
+</BaseLayout>

@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Card from '../components/Card.astro';
+import CTAButton from '../components/CTAButton.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import { offer, quickWinExamples } from '../content/siteCopy';
+---
+<BaseLayout title="Nexus Logic | AI Workflow Accelerator" description="Remove admin bottlenecks with practical automation and AI for Australian SMBs.">
+  <Hero />
+
+  <Section>
+    <p class="rounded-lg bg-slate-100 p-4 text-sm font-medium">Built by a senior Solution Architect. Production-grade systems, not experiments.</p>
+  </Section>
+
+  <Section title="Who it’s for">
+    <ul class="list-disc space-y-2 pl-6 text-slate-700">
+      <li>Australian SMBs (10–50 staff, $1M–$10M revenue)</li>
+      <li>Admin-heavy teams with repetitive office workflows</li>
+      <li>Accounting, conveyancing, property, engineering, and trade/service businesses</li>
+    </ul>
+  </Section>
+
+  <Section title="Common problems we solve">
+    <ul class="grid gap-3 sm:grid-cols-2 text-slate-700">
+      {['Inbox chaos and missed follow-ups','Double handling between tools','Manual data entry across systems','Slow quote turnaround','Inconsistent client comms','Reporting overhead every week'].map((x)=><li class="rounded-lg bg-white p-4 ring-1 ring-slate-200">{x}</li>)}
+    </ul>
+  </Section>
+
+  <Section title="What you get">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {offer.deliverables.map((d)=><Card><p>{d}</p></Card>)}
+    </div>
+    <p class="mt-4 font-medium">{offer.name} · {offer.price} · {offer.timeline}</p>
+  </Section>
+
+  <Section title="How it works">
+    <div class="grid gap-4 md:grid-cols-3">
+      {['Discover','Implement Quick Win','Roadmap'].map((s,i)=><Card><h3 class="font-semibold">{i+1}. {s}</h3></Card>)}
+    </div>
+  </Section>
+
+  <Section title="Quick Win examples">
+    <ul class="grid gap-3 sm:grid-cols-2 text-slate-700">
+      {quickWinExamples.map((e)=><li class="rounded-lg bg-white p-4 ring-1 ring-slate-200">{e}</li>)}
+    </ul>
+  </Section>
+
+  <Section>
+    <div class="rounded-xl bg-slate-900 p-6 text-white">
+      <h2 class="text-2xl font-semibold">Guarantee</h2>
+      <p class="mt-3">{offer.guarantee}</p>
+      <p class="mt-2 text-sm text-slate-200">Measurement note: {offer.measurementNote}</p>
+    </div>
+  </Section>
+
+  <Section title="FAQ"><FAQAccordion /></Section>
+
+  <Section>
+    <div class="rounded-xl bg-white p-6 ring-1 ring-slate-200">
+      <h2 class="text-2xl font-semibold">Ready to remove admin drag?</h2>
+      <p class="mt-2 text-slate-700">Book a discovery call and we’ll map your best quick win.</p>
+      <div class="mt-4"><CTAButton href="/book">Book a call</CTAButton></div>
+    </div>
+  </Section>
+
+  <Section title="Get the 1-page overview">
+    <form method="post" action="/api/lead-magnet" class="max-w-xl space-y-3 rounded-xl bg-white p-6 ring-1 ring-slate-200">
+      <label for="lead-email" class="block text-sm font-medium">Work email</label>
+      <input id="lead-email" name="email" type="email" required class="w-full rounded-md border border-slate-300 px-3 py-2" />
+      <button class="rounded-md bg-slate-900 px-4 py-2 text-white">Get the overview</button>
+      <p class="text-xs text-slate-600">Placeholder download: <a href="/assets/ai-workflow-accelerator-overview.pdf" class="underline">AI Workflow Accelerator – Overview</a> (TODO: add real PDF)</p>
+    </form>
+  </Section>
+</BaseLayout>

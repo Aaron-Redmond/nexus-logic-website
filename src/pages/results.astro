@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import TestimonialPlaceholder from '../components/TestimonialPlaceholder.astro';
+---
+<BaseLayout title="Results | Nexus Logic" description="Sample outcomes and case study placeholders for automation engagements.">
+  <h1 class="text-4xl font-bold tracking-tight">Results</h1>
+  <p class="mt-3 text-slate-700">Sample outcomes (examples)</p>
+
+  <Section>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {[
+        'Reduced manual data entry by 10 hrs/month',
+        'Cut quote turnaround from 3 days to same-day',
+        'Automated inbound leads → CRM with enrichment',
+        'Weekly reporting compiled automatically',
+        'Improved follow-up consistency after enquiries',
+        'Fewer handover errors between office and field teams'
+      ].map((x)=><div class="rounded-xl bg-white p-5 ring-1 ring-slate-200">{x}</div>)}
+    </div>
+  </Section>
+
+  <Section title="Case study placeholders">
+    <div class="grid gap-4 md:grid-cols-2">
+      <TestimonialPlaceholder />
+      <TestimonialPlaceholder />
+      <TestimonialPlaceholder />
+      <TestimonialPlaceholder />
+    </div>
+  </Section>
+</BaseLayout>
